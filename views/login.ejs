@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #111113; color: #fafafa; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-card { background: #18181b; padding: 48px 40px; border-radius: 16px; width: 380px; border: 1px solid #27272a; }
+        .login-card h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+        .login-card p { font-size: 0.85rem; color: #71717a; margin-bottom: 28px; }
+        .error { color: #ef4444; font-size: 0.85rem; text-align: center; margin-bottom: 16px; }
+        label { display: block; font-size: 0.82rem; font-weight: 500; color: #a1a1aa; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+        input { width: 100%; padding: 12px 14px; margin-bottom: 20px; background: #27272a; border: 1px solid #3f3f46; border-radius: 8px; color: #fafafa; outline: none; font-size: 0.9rem; transition: 0.15s; }
+        input:focus { border-color: #ef4444; }
+        button { width: 100%; padding: 12px; background: #ef4444; border: none; color: white; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: 0.15s; }
+        button:hover { filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+    <form class="login-card" action="/login" method="POST">
+        <h1>Admin Chat</h1>
+        <p>Sign in to manage conversations</p>
+        <% if (error) { %><div class="error"><%= error %></div><% } %>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="admin@example.com" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+        <button type="submit">Sign In</button>
+    </form>
+</body>
+</html>

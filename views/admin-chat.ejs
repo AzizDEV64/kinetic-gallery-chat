@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/chat-style.css">
+</head>
+<body>
+    <div class="chat-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Conversations</h2>
+                <span id="sessCount" class="badge">0</span>
+            </div>
+            <div class="search-container" style="padding: 12px 24px;">
+                <input type="text" id="sessionSearch" placeholder="Search customer..." style="width:100%; padding:8px 12px; border-radius:8px; background:var(--bg-input); border:1px solid var(--border); color:white; outline:none; font-size:0.85rem;">
+            </div>
+            <ul id="sessionList" class="session-list"></ul>
+            <div class="sidebar-footer">
+                <a href="/logout">← Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Chat -->
+        <main class="chat-window">
+            <div class="chat-header">
+                <h2 id="currentChatTitle">Select a conversation</h2>
+                <button id="endChatBtn" class="end-chat-btn" style="display:none">End Chat</button>
+            </div>
+            <div id="messagesArea" class="messages-area">
+                <div style="margin:auto;text-align:center;color:#71717a;">
+                    <p style="font-size:2rem;margin-bottom:8px;">💬</p>
+                    <p>Select a conversation to start.</p>
+                </div>
+            </div>
+            <div class="input-area" id="inputArea" style="display:none">
+                <input type="text" id="messageInput" placeholder="Type your reply..." autocomplete="off">
+                <button id="sendBtn">Send</button>
+            </div>
+        </main>
+
+        <!-- Right Panel -->
+        <aside class="right-panel">
+            <div class="panel-header">
+                <h2>Customer</h2>
+            </div>
+            <div id="customerProfile" class="customer-info">
+                <p style="text-align:center;color:#71717a;margin-top:20px;">No chat selected.</p>
+            </div>
+            <div class="panel-header" style="border-top:1px solid var(--border);">
+                <h2>Orders</h2>
+            </div>
+            <div id="orderHistory" class="order-list"></div>
+        </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/chat-client.js"></script>
+</body>
+</html>
